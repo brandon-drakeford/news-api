@@ -1,3 +1,10 @@
+export interface SearchResponse {
+  hits: HackerResult[]
+  page: number
+  nbPages: number
+  nbHits: number
+}
+
 export interface HackerResult {
   objectID: string
   title: string | null

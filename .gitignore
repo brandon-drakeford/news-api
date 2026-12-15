@@ -1,5 +1,6 @@
 # Dependencies
 node_modules
+/news-deps-backup-*/
 api/node_modules
 
 # Build output
