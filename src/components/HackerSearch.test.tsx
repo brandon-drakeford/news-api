@@ -77,5 +77,8 @@ it('retains the displayed page on failure, retries and resets pagination for a n
   type('another')
   expect(screen.queryByRole('navigation')).toBeNull()
   await screen.findByText(/No results found/)
-  expect(get.mock.calls.map(([, config]) => config?.params.page)).toEqual([0, 1, 1, 1, 0])
+  expect(get.mock.calls.map(([, config]) => config?.params)).toEqual([
+    ...[0, 1, 1, 1].map((page) => ({ query: 'react', tags: 'story', page })),
+    { query: 'another', tags: 'story', page: 0 },
+  ])
 })
